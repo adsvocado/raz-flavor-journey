@@ -18,7 +18,15 @@ import Product15gThcp from "./pages/Product15gThcp";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+// MAINTENANCE MODE: while true, the whole site renders a blank page.
+// Set to false to bring the site back.
+const MAINTENANCE_MODE = true;
+
+const MaintenancePage = () => (
+  <main data-maintenance-mode="true" className="min-h-screen bg-white" />
+);
+
+const SiteApp = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
@@ -43,5 +51,7 @@ const App = () => (
     </TooltipProvider>
   </QueryClientProvider>
 );
+
+const App = () => (MAINTENANCE_MODE ? <MaintenancePage /> : <SiteApp />);
 
 export default App;
